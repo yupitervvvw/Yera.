@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Persona Generator</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    margin:0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+h1 { text-align:center; }
+
+.section {
+    margin-top:20px;
+    padding:15px;
+    background:#f3f4ff;
+    border-radius:12px;
+}
+
+.section h2 {
+    margin-bottom:10px;
+    color:#444;
+}
+
+.question {
+    margin-bottom:15px;
+}
+
+label {
+    font-weight:bold;
+    display:block;
+}
+
+select,input {
+    width:100%;
+    padding:8px;
+    border-radius:8px;
+    margin-top:5px;
+}
+
+button {
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.generate {background:#6c63ff;color:white;}
+.print {background:#00b894;color:white;}
+
+.result {
+    margin-top:20px;
+}
+
+/* persona */
+.persona {
+    display:flex;
+    gap:15px;
+    background:#eef;
+    padding:15px;
+    border-radius:12px;
+}
+
+.avatar {
+    width:70px;
+    height:70px;
+    background:#6c63ff;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+}
+
+/* journey */
+.step {
+    background:#eef;
+    padding:10px;
+    margin:5px 0;
+    border-left:4px solid #6c63ff;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>✨ Persona & Journey Generator</h1>
+
+<!-- 1. NGOBROL -->
+<div class="section">
+<h2>1. Ngobrol Santai</h2>
+
+<div class="question">
+<label>Nama</label>
+<input id="nama">
+</div>
+
+<div class="question">
+<label>Umur</label>
+<input type="number" id="umur">
+</div>
+
+<div class="question">
+<label>Status sekarang</label>
+<select id="status">
+<option>Mahasiswa</option>
+<option>Pekerja</option>
+<option>Freelancer</option>
+<option>Wirausaha</option>
+<option>Lainnya</option>
+</select>
+</div>
+
+<div class="question">
+<label>Tipe wisata favorit</label>
+<select id="wisata">
+<option>Alam</option>
+<option>Budaya</option>
+<option>Kombinasi</option>
+<option>Kuliner</option>
+<option>Tidak suka</option>
+</select>
+</div>
+
+<div class="question">
+<label>Frekuensi traveling</label>
+<select id="travel">
+<option>Jarang</option>
+<option>1-2 kali</option>
+<option>3-5 kali</option>
+<option>Sering</option>
+<option>Tidak pernah</option>
+</select>
+</div>
+
+</div>
+
+<!-- 2. BEHAVIOR -->
+<div class="section">
+<h2>2. Behavior</h2>
+
+<div class="question">
+<label>Cari info wisata dari mana</label>
+<select id="info">
+<option>Instagram/TikTok</option>
+<option>Google</option>
+<option>Teman</option>
+<option>YouTube</option>
+<option>Kombinasi</option>
+</select>
+</div>
+
+<div class="question">
+<label>Alasan tertarik wisata</label>
+<select id="alasan">
+<option>Harga</option>
+<option>Foto</option>
+<option>Viral</option>
+<option>Rekomendasi</option>
+<option>Fasilitas</option>
+</select>
+</div>
+
+</div>
+
+<!-- 3. PAIN -->
+<div class="section">
+<h2>3. Pain Points</h2>
+
+<div class="question">
+<label>Kendala info wisata</label>
+<select id="p1">
+<option>Info tidak jelas</option>
+<option>Tidak ada harga</option>
+<option>Sulit akses</option>
+<option>Tidak ada pemandu</option>
+<option>Tidak pernah</option>
+</select>
+</div>
+
+<div class="question">
+<label>Masalah aplikasi wisata</label>
+<select id="p2">
+<option>Membingungkan</option>
+<option>Terlalu banyak iklan</option>
+<option>Data kurang</option>
+<option>Lambat</option>
+<option>Tidak ada masalah</option>
+</select>
+</div>
+
+<div class="question">
+<label>Pernah batal ke wisata?</label>
+<select id="p3">
+<option>Sering</option>
+<option>Pernah</option>
+<option>Jarang</option>
+<option>Tidak pernah</option>
+<option>Tidak tertarik</option>
+</select>
+</div>
+
+</div>
+
+<!-- 4. NEEDS -->
+<div class="section">
+<h2>4. Needs & Goals</h2>
+
+<div class="question">
+<label>Fitur utama dibutuhkan</label>
+<select id="f1">
+<option>Info lengkap</option>
+<option>Pemandu wisata lokal</option>
+<option>Rekomendasi</option>
+<option>Peta lokasi</option>
+<option>Semua fitur</option>
+</select>
+</div>
+
+<div class="question">
+<label>Minat fitur kuliner & oleh-oleh</label>
+<select id="f2">
+<option>Sangat tertarik</option>
+<option>Tertarik</option>
+<option>Biasa saja</option>
+<option>Tidak tertarik</option>
+<option>Tidak penting</option>
+</select>
+</div>
+
+<div class="question">
+<label>Preferensi UI aplikasi</label>
+<select id="f3">
+<option>Sederhana</option>
+<option>Banyak gambar</option>
+<option>Modern</option>
+<option>Interaktif</option>
+<option>Kombinasi</option>
+</select>
+</div>
+
+</div>
+
+<!-- 5. JOURNEY -->
+<div class="section">
+<h2>5. User Journey</h2>
+
+<div class="question">
+<label>Alur perjalanan</label>
+<select id="journey">
+<option>Cari info → pilih → berangkat</option>
+<option>Sosial media → bandingkan → pergi</option>
+<option>Rekomendasi → langsung pergi</option>
+<option>Riset → booking → jalan</option>
+<option>Spontan</option>
+</select>
+</div>
+
+</div>
+
+<button class="generate" onclick="gen()">🚀 Generate</button>
+<button class="print" onclick="window.print()">🖨️ Print</button>
+
+<div id="out" class="result"></div>
+
+</div>
+
+<script>
+function gen(){
+
+let nama = document.getElementById("nama").value;
+let umur = document.getElementById("umur").value;
+
+let out = `
+<div class="persona">
+<div class="avatar">${nama.charAt(0)}</div>
+<div>
+<h2>${nama}, ${umur}</h2>
+<p>${status.value} | ${wisata.value}</p>
+<p><b>Behavior:</b> ${info.value}</p>
+<p><b>Motivation:</b> ${alasan.value}</p>
+<p><b>Pain:</b> ${p1.value}, ${p2.value}, ${p3.value}</p>
+<p><b>Goal:</b> ${f1.value}</p>
+</div>
+</div>
+
+<h2>Journey</h2>
+<div class="step">Awareness → ${info.value}</div>
+<div class="step">Consideration → ${alasan.value}</div>
+<div class="step">Experience → ${p1.value}</div>
+<div class="step">Flow → ${journey.value}</div>
+<div class="step">Expectation → ${f1.value}</div>
+`;
+
+document.getElementById("out").innerHTML = out;
+}
+</script>
+
+</body>
+</html>
